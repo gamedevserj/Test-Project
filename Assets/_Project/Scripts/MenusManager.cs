@@ -1,5 +1,3 @@
-using MyNamespace;
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -8,6 +6,8 @@ public class MenusManager : MonoBehaviour
     [SerializeField] private Menu mainMenu;
     [SerializeField] private Menu optionsMenu;
     [SerializeField] private Menu audioOptionMenu;
+    [SerializeField] private Menu inGameMenu;
+    [SerializeField] private Menu restartMenu;
 
     private Dictionary<MenuType, Menu> menus = new();
     private MenuType activeMenu;
@@ -25,6 +25,8 @@ public class MenusManager : MonoBehaviour
         menus.Add(MenuType.MainMenu, mainMenu);
         menus.Add(MenuType.Options, optionsMenu);
         menus.Add(MenuType.Audio, audioOptionMenu);
+        menus.Add(MenuType.InGame, inGameMenu);
+        menus.Add(MenuType.Restart, restartMenu);
         activeMenu = MenuType.MainMenu;
 
         foreach (var menu in menus)
@@ -45,5 +47,15 @@ public class MenusManager : MonoBehaviour
         var newMenu = menus[menu];
         newMenu.Switch(true);
         activeMenu = menu;
+    }
+
+    private void OnEnable()
+    {
+        
+    }
+
+    private void OnDisable()
+    {
+        
     }
 }

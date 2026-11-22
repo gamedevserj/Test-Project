@@ -5,7 +5,10 @@ public class Obstacle : MonoBehaviour
 {
     [SerializeField] private float speed = 3;
     [SerializeField] private TextMeshProUGUI label;
+    [SerializeField] private float minXPosition = -10;
+
     private Transform tr;
+    private ObstacleSpawner obstacleSpawner;
 
     private void Awake()
     {
@@ -16,5 +19,14 @@ public class Obstacle : MonoBehaviour
     void Update()
     {
         tr.Translate(Vector3.left * Time.deltaTime * speed, Space.World);
+        if (tr.position.x < minXPosition)
+        {
+            obstacleSpawner.ReturnToPool(this);
+        }
+    }
+
+    public void SetSpawner(ObstacleSpawner spawner)
+    {
+        obstacleSpawner = spawner;
     }
 }

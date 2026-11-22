@@ -3,4 +3,6 @@
     MainMenu,
     Options,
     Audio,
+    InGame,
+    Restart,
 }

@@ -3,22 +3,24 @@ using UnityEngine;
 
 public partial class PlayerController : MonoBehaviour
 {
-    [SerializeField] private float jumpForce= 100;
+    public delegate void PlayerPassedObstacle();
+    public static event PlayerPassedObstacle OnPlayerPassedObstacle;
+
+    [SerializeField] private float jumpHeight= 5;
     [SerializeField] private GameObject restartMenu;
-    [SerializeField] private TextMeshProUGUI scoreLabel;
     [SerializeField] private Animator animator;
     [SerializeField] private Animator animator2;
     [SerializeField] private float minVelocityY = -2;
 
-    private int score;
-
     private Transform tr;
     private Rigidbody2D rb;
+    private float jumpForce;
 
     private void Awake()
     {
         tr = GetComponent<Transform>();
         rb = GetComponent<Rigidbody2D>();
+        jumpForce = Mathf.Sqrt(2 * Mathf.Abs(Physics2D.gravity.y) * jumpHeight) + Mathf.Abs(Physics2D.gravity.y) * Time.fixedDeltaTime * 0.5f;
     }
 
     private void Update()
@@ -26,8 +28,7 @@ public partial class PlayerController : MonoBehaviour
         var velocityY = rb.linearVelocityY;
         animator.SetFloat("VelocityY", velocityY);
 
-
-        var clampedVelocity = Mathf.InverseLerp(minVelocityY, jumpForce, velocityY);
+        var clampedVelocity = Mathf.InverseLerp(minVelocityY, jumpHeight, velocityY);
         clampedVelocity *= 2;
         clampedVelocity -= 1;
 
@@ -42,6 +43,7 @@ public partial class PlayerController : MonoBehaviour
             velocityY = minVelocityY;
         }
         rb.linearVelocityY = velocityY;
+
     }
 
     public void Move(Vector2 movement)
@@ -58,12 +60,11 @@ public partial class PlayerController : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision)
     {
         Time.timeScale = 0;
-        restartMenu.SetActive(true);
+        //restartMenu.SetActive(true);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        score++;
-        scoreLabel.text = score.ToString();
+        OnPlayerPassedObstacle?.Invoke();
     }
 }

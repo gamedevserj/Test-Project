@@ -25,7 +25,7 @@ public class PlayButton : MonoBehaviour
 
     private void SwitchMenu()
     {
-        MenusManager.Instance.SwitchMenu(menuType);
+        MenusManager.Instance.SwitchMenu(menuType, MenuSwitchType.ClearStack);
         SceneManager.LoadScene("GameScene");
     }
 }

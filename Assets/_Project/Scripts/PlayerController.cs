@@ -1,10 +1,14 @@
 using TMPro;
+using UnityEditor;
 using UnityEngine;
 
 public partial class PlayerController : MonoBehaviour
 {
     public delegate void PlayerPassedObstacle();
     public static event PlayerPassedObstacle OnPlayerPassedObstacle;
+
+    public delegate void PlayerDied();
+    public static event PlayerDied OnPlayerDied;
 
     [SerializeField] private float jumpHeight= 5;
     [SerializeField] private GameObject restartMenu;
@@ -60,6 +64,7 @@ public partial class PlayerController : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision)
     {
         Time.timeScale = 0;
+        OnPlayerDied?.Invoke();
         //restartMenu.SetActive(true);
     }
 

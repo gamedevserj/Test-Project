@@ -5,4 +5,5 @@
     Audio,
     InGame,
     Restart,
+    Pause,
 }

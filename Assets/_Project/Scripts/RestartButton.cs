@@ -24,6 +24,7 @@ public class RestartButton : MonoBehaviour
     private void Restart()
     {
         SceneManager.LoadScene("GameScene");
+        MenusManager.Instance.SwitchMenu(MenuType.InGame);
         Time.timeScale = 1;
     }
 }

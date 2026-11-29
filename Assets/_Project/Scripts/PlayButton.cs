@@ -27,5 +27,6 @@ public class PlayButton : MonoBehaviour
     {
         MenusManager.Instance.SwitchMenu(menuType, MenuSwitchType.ClearStack);
         SceneManager.LoadScene("GameScene");
+        AudioManager.Instance.PlaySfx(SfxType.ButtonClick);
     }
 }

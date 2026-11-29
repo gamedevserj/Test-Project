@@ -1,27 +1,29 @@
 ﻿//using System;
 
-namespace MyNamespace
+public class ExampleClass : IPlayerController
 {
-    public class ExampleClass
+    public string name;
+    private int age;
+    private float attackPower;
+    public static int Number;
+
+    void SetNewName(string newName)
     {
-        public string name;
-        private int age;
-        private float attackPower;
-        public static int Number;
+        name = newName;
+    }
 
-        void SetNewName(string newName)
-        {
-            name = newName;
-        }
+    bool IsRightHanded()
+    {
+        return true;
+    }
 
-        bool IsRightHanded()
-        {
-            return true;
-        }
+    bool CanTurn()
+    {
+        return false;
+    }
 
-        bool CanTurn()
-        {
-            return false;
-        }
+    public void Jump()
+    {
+        //
     }
 }

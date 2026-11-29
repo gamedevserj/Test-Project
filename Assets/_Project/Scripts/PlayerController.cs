@@ -2,7 +2,7 @@ using TMPro;
 using UnityEditor;
 using UnityEngine;
 
-public partial class PlayerController : MonoBehaviour
+public partial class PlayerController : MonoBehaviour, IPlayerController
 {
     public delegate void PlayerPassedObstacle();
     public static event PlayerPassedObstacle OnPlayerPassedObstacle;
@@ -59,11 +59,13 @@ public partial class PlayerController : MonoBehaviour
     {
         rb.linearVelocityY = 0;
         rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+        AudioManager.Instance.PlaySfx(SfxType.WingsFlap);
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        Time.timeScale = 0;
+        TimeManager.Pause();
+        AudioManager.Instance.PlaySfx(SfxType.Death);
         OnPlayerDied?.Invoke();
         //restartMenu.SetActive(true);
     }
@@ -71,5 +73,6 @@ public partial class PlayerController : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         OnPlayerPassedObstacle?.Invoke();
+        AudioManager.Instance.PlaySfx(SfxType.CoinCollected);
     }
 }

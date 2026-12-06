@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class AudioManager : MonoBehaviour
 {
     [SerializeField] private Dictionary<SfxType, AudioClip> sounds;
-    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioSource sfxSource;
 
     public static AudioManager Instance { get; private set; }
 
@@ -21,8 +22,23 @@ public class AudioManager : MonoBehaviour
         DontDestroyOnLoad(this);
     }
 
+    private void OnEnable()
+    {
+        SfxSlider.OnSfxVolumeChanged += SetVolume;
+    }
+
+    private void OnDisable()
+    {
+        SfxSlider.OnSfxVolumeChanged -= SetVolume;
+    }
+
     public void PlaySfx(SfxType type)
     {
-        audioSource.PlayOneShot(sounds[type]);
+        sfxSource.PlayOneShot(sounds[type]);
+    }
+
+    public void SetVolume(float value)
+    {
+        sfxSource.volume = value;
     }
 }

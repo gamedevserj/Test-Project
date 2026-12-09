@@ -128,8 +128,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 23044669}
-  - component: {fileID: 23044672}
   - component: {fileID: 23044671}
+  - component: {fileID: 23044672}
   - component: {fileID: 23044670}
   m_Layer: 5
   m_Name: PauseMenu
@@ -1051,9 +1051,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 259071918}
+  - component: {fileID: 259071921}
   - component: {fileID: 259071919}
   - component: {fileID: 259071920}
-  - component: {fileID: 259071921}
   m_Layer: 5
   m_Name: RestartMenuContainer
   m_TagString: Untagged
@@ -1516,7 +1516,6 @@ GameObject:
   - component: {fileID: 346698462}
   - component: {fileID: 346698461}
   - component: {fileID: 346698460}
-  - component: {fileID: 346698464}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -1607,31 +1606,13 @@ RectTransform:
   - {fileID: 960055459}
   - {fileID: 814074568}
   - {fileID: 259071918}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 920148831}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!114 &346698464
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 346698459}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 15bc97d937c80dd4e8b54f03b9e51654, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MenusManager
-  mainMenu: {fileID: 383546254}
-  optionsMenu: {fileID: 1814129155}
-  audioOptionMenu: {fileID: 1096772984}
-  inGameMenu: {fileID: 814074569}
-  restartMenu: {fileID: 259071919}
-  pauseMenu: {fileID: 23044672}
 --- !u!1 &383546250
 GameObject:
   m_ObjectHideFlags: 0
@@ -3266,9 +3247,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 814074568}
+  - component: {fileID: 814074571}
   - component: {fileID: 814074569}
   - component: {fileID: 814074570}
-  - component: {fileID: 814074571}
   m_Layer: 5
   m_Name: InGameMenu
   m_TagString: Untagged
@@ -3981,6 +3962,58 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 912750455}
   m_CullTransparentMesh: 1
+--- !u!1 &920148830
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 920148831}
+  - component: {fileID: 920148832}
+  m_Layer: 0
+  m_Name: MenusManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &920148831
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 920148830}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 346698463}
+  - {fileID: 1421069087}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &920148832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 920148830}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15bc97d937c80dd4e8b54f03b9e51654, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenusManager
+  mainMenu: {fileID: 383546254}
+  optionsMenu: {fileID: 1814129155}
+  audioOptionMenu: {fileID: 1096772984}
+  inGameMenu: {fileID: 814074569}
+  restartMenu: {fileID: 259071919}
+  pauseMenu: {fileID: 23044672}
 --- !u!1 &927082367
 GameObject:
   m_ObjectHideFlags: 0
@@ -4344,8 +4377,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1096772983}
-  - component: {fileID: 1096772984}
   - component: {fileID: 1096772986}
+  - component: {fileID: 1096772984}
   - component: {fileID: 1096772985}
   m_Layer: 5
   m_Name: AudioOptionsMenu
@@ -5702,7 +5735,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 920148831}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1432775032
 GameObject:
@@ -6727,8 +6760,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1814129154}
-  - component: {fileID: 1814129155}
   - component: {fileID: 1814129157}
+  - component: {fileID: 1814129155}
   - component: {fileID: 1814129156}
   m_Layer: 5
   m_Name: OptionsMenu
@@ -7401,6 +7434,5 @@ SceneRoots:
   - {fileID: 832575519}
   - {fileID: 1550181654}
   - {fileID: 171433003}
-  - {fileID: 346698463}
-  - {fileID: 1421069087}
   - {fileID: 1316578644}
+  - {fileID: 920148831}
